@@ -73,9 +73,9 @@ status written as an answer: "Available now", "Beta", "In development",
 jury's gate on every data set, and grouping by category when a company has
 many more projects.
 
-**AI tools.** Claude Code helped with research of the current site, the
-first drafts of the layout and styles, and the stress tests. I reviewed and
-adjusted every change.
+**AI tools.** I used Claude Code as a coding assistant to implement my
+design decisions and run the layout checks. The design direction and visual
+choices are mine, and I reviewed every change.
 
 ## Licenses
 
