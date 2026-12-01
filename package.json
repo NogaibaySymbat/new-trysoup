@@ -1,0 +1,20 @@
+{
+  "name": "trysoup-new",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8000",
+    "data:real": "cp fixtures/site.json public/site.json",
+    "data:stress": "cp fixtures/site.stress.json public/site.json",
+    "package": "npm run build && rm -f dist.zip && cd dist && zip -qr ../dist.zip . -x \".*\""
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

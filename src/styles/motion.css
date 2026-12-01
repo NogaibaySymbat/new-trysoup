@@ -1,0 +1,140 @@
+@keyframes rise {
+  from {
+    opacity: 0.5;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(40px);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0.4;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  vertical-align: 0.08em;
+  background: var(--tone-ok);
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tone-ok);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__actions,
+  .glance {
+    animation: rise 1.1s var(--ease-out) both;
+  }
+  .hero__actions { animation-delay: 0.12s; }
+  .glance { animation-delay: 0.22s; }
+
+  .glance__list li {
+    animation: enter 0.9s var(--ease-out) both;
+    animation-delay: calc(0.4s + var(--i, 0) * 0.08s);
+  }
+
+  .live-dot::after {
+    animation: pulse-ring 2.4s var(--ease-out) infinite;
+  }
+
+  .card__inner::before {
+    transform-origin: left;
+    animation: grow-x 1.2s var(--ease-out) both;
+  }
+
+  .card.is-entering .card__inner {
+    animation: enter 0.6s var(--ease-out) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .card__inner,
+    .reveal {
+      animation: reveal var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .card__inner::before {
+      animation: grow-x var(--ease-inout) both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+
+  body,
+  .site-header,
+  .card__inner,
+  .glance,
+  .facts,
+  .feature,
+  .mini-card__link {
+    transition-property: background-color, border-color, color, box-shadow, transform;
+    transition-duration: 0.45s;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .hero__orb {
+    animation: orb-drift 18s ease-in-out infinite alternate;
+  }
+
+  .page-enter {
+    animation: page-in 0.7s var(--ease-out) both;
+  }
+}
+
+@keyframes orb-drift {
+  to {
+    background-position: 22px 11px;
+    scale: 1.05;
+  }
+}
+
+@keyframes page-in {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
